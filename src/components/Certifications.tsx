@@ -38,13 +38,13 @@ export default function Certifications() {
   return (
     <div id="certifications" className="mt-8">
       <p className="text-xs font-mono text-blue-600 dark:text-blue-400 uppercase tracking-wider mb-3">Certifications</p>
-      <div className="flex flex-col gap-4">
+      <div className="grid md:grid-cols-3 gap-4">
         {certifications.map((cert) => (
           <div
             key={cert.name}
-            className="flex gap-5 p-5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-yellow-400/60 dark:hover:border-yellow-500/40 hover:shadow-md transition-all duration-200 max-w-2xl"
+            className="flex gap-4 p-5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-yellow-400/60 dark:hover:border-yellow-500/40 hover:shadow-md transition-all duration-200"
           >
-            <div className="shrink-0 w-16 h-16 relative">
+            <div className="shrink-0 w-14 h-14 relative">
               <Image
                 src={cert.badgeImage}
                 alt={`${cert.name} badge`}
@@ -65,14 +65,14 @@ export default function Certifications() {
                   {cert.date}
                 </span>
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">
+              <p className="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
                 {cert.description}
               </p>
               <a
                 href={cert.verifyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 mt-3 text-xs text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-medium transition-colors"
+                className="inline-flex items-center gap-1.5 mt-2 py-1.5 text-sm text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-medium transition-colors"
               >
                 Verify on Credly <ExternalLink size={11} />
               </a>

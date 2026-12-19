@@ -10,10 +10,9 @@
 
 \noindent
 PhD candidate at L2S (CentraleSupélec / Université Paris-Saclay) in an industrial chair with
-FORVIA. I work from raw radar signals to learned models: high-resolution 3D radar imaging,
-vision foundation models trained on physics-derived labels, and optimal-transport sensor fusion
-with statistical guarantees. IEEE ICASSP paper, two patent applications, Google Cloud certified
-ML engineer.
+FORVIA. I work from raw radar signals to machine learning: fast 3D radar imaging, camera--radar
+fusion with optimal transport, and models that predict radar reflectivity from images. IEEE
+ICASSP paper, two patent applications filed, Google Cloud certified ML engineer.
 \vspace{1pt}
 
 %----------------------------------------------------------------------------------------
@@ -24,17 +23,15 @@ ML engineer.
         {October 2024 -- Present}%
         {Gif-sur-Yvette, France}
 \begin{cvitems}
-  \item \textbf{Fast high-resolution 3D radar imaging:} dense range--azimuth--elevation images from raw
-        ADC data on million-voxel grids, validated on a TI IWR6843 + DCA1000 in the FORVIA anechoic
-        chamber and on the 192-element RADIal array. \emph{(Patent application.)}
-  \item \textbf{Radar reflectivity from a single image:} showed that training on radar detections is
-        biased with range, and fixed it with a censored likelihood that also uses the undetected cells
-        located with LiDAR. Frozen DINOv3 + DPT decoder on RADIal; predicts which surfaces the radar
-        detects (AUC 0.85 vs 0.73). \emph{(Paper under review.)}
-  \item \textbf{Camera--radar fusion on real driving data:} training-free pipeline on RADIal combining
-        raw radar signals, SAM segmentations and learned reflectivity priors. \emph{(Patent application.)}
-  \item \textbf{Sensor fusion with guarantees:} array--camera fusion via unbalanced optimal transport,
-        with Cramér--Rao bounds proving the gain over each sensor alone. \emph{(IEEE ICASSP 2026.)}
+  \item \textbf{Fast 3D radar imaging:} builds 3D images directly from raw radar data, without a prior
+        detection step. Tested in FORVIA's anechoic chamber and on real driving data (RADIal). \emph{(Patent application filed.)}
+  \item \textbf{Radar reflectivity from a single image:} trained a network that predicts how strongly
+        each surface reflects radar, learning from what the radar detects and from what it misses.
+        Predicts which surfaces the radar detects (AUC 0.85 vs 0.73). \emph{(Paper under review.)}
+  \item \textbf{Camera-guided radar:} uses camera detections to guide radar angle estimation, with no
+        training. Evaluated on real driving data (RADIal). \emph{(Patent application filed.)}
+  \item \textbf{Sensor array and camera fusion:} combines a microphone array with a camera to locate
+        sources in 3D, with Cram\'er--Rao bounds. \emph{(GRETSI 2025, ICASSP 2026; journal paper under review.)}
   \item Co-supervised two interns; taught wave-physics tutorials.
 \end{cvitems}
 
@@ -58,9 +55,9 @@ ML engineer.
 %----------------------------------------------------------------------------------------
 \cvsection{Selected Projects}
 
-\cvproject{Radar Foundation Model}{Ongoing}%
-  {Self-supervised pretraining (masked autoencoders) of a transformer on raw 4D radar cubes,
-   with no lidar, camera or labels, fine-tuned for occupancy, segmentation and ego-motion.}
+\cvproject{lagspec}{\href{https://github.com/ilyes-jaouedi/lagspec}{Open source}}%
+  {Python library for fast radar angle estimation (Bartlett, Capon, MUSIC, IAA) on NumPy, PyTorch
+   and CuPy. 200--400$\times$ faster than direct computation on a 4$\times$4 array.}
 
 %----------------------------------------------------------------------------------------
 \cvsection{Skills}

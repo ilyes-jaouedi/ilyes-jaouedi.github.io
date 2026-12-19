@@ -7,7 +7,7 @@ import { GitHubIcon } from "./Icons";
 import SectionWrapper from "./SectionWrapper";
 import SectionTitle from "./SectionTitle";
 
-type Category = "All" | "Radar & ML" | "Computer Vision" | "AI Agents";
+type Category = "All" | "Radar & ML" | "AI Agents";
 
 interface Project {
   title: string;
@@ -22,6 +22,15 @@ interface Project {
 
 const projects: Project[] = [
   {
+    title: "lagspec — Fast Radar Angle Estimation",
+    description:
+      "Open-source Python library for fast radar angle estimation (Bartlett, Capon, MUSIC, IAA) on NumPy, PyTorch and CuPy. 200–400× faster than direct computation on a 4×4 array.",
+    tags: ["Radar", "Array Processing", "PyTorch", "CuPy", "Open Source"],
+    category: "Radar & ML",
+    github: "https://github.com/ilyes-jaouedi/lagspec",
+    featured: true,
+  },
+  {
     title: "RadarFlows — Synthetic Radar Generation",
     description:
       "Generative model for realistic synthetic radar map synthesis conditioned on camera observations and 3D scene detections. Designed as a data augmentation pipeline for automotive radar perception.",
@@ -30,29 +39,12 @@ const projects: Project[] = [
     featured: false,
   },
   {
-    title: "Radar Foundation Model",
+    title: "MAE and JEPA on Radar: Evaluation",
     description:
-      "Self-supervised pretraining of a transformer encoder directly on raw 4D radar cubes (range, Doppler, azimuth, elevation), with no lidar, camera or labels, then fine-tuned for occupancy, segmentation and ego-motion.",
-    tags: ["Self-Supervised Learning", "Masked Autoencoders", "Radar", "PyTorch"],
+      "Evaluation of masked autoencoders and JEPA for self-supervised pretraining on raw radar data.",
+    tags: ["Self-Supervised Learning", "MAE", "JEPA", "Radar", "PyTorch"],
     category: "Radar & ML",
-    featured: true,
-    ongoing: true,
-  },
-  {
-    title: "Image Captioning — ViT + GPT-2",
-    description:
-      "End-to-end image captioning model combining Vision Transformer (ViT) for visual feature extraction with GPT-2 for autoregressive text generation. Trained on COCO captions with cross-attention bridging between the two modalities.",
-    tags: ["ViT", "GPT-2", "PyTorch", "COCO", "Transformers"],
-    category: "Computer Vision",
-    featured: true,
-  },
-  {
-    title: "Real-time Object Detection — YOLOv8",
-    description:
-      "Custom YOLOv8 fine-tuning pipeline for domain-specific object detection. Includes data augmentation, custom anchor optimization, TensorRT export for inference optimization, and a real-time video inference demo.",
-    tags: ["YOLOv8", "PyTorch", "TensorRT", "OpenCV", "Python"],
-    category: "Computer Vision",
-    featured: true,
+    featured: false,
   },
   {
     title: "Batbot — Personal AI Assistant",
@@ -74,7 +66,7 @@ const projects: Project[] = [
   },
 ];
 
-const categories: Category[] = ["All", "Radar & ML", "Computer Vision", "AI Agents"];
+const categories: Category[] = ["All", "Radar & ML", "AI Agents"];
 
 export default function Projects() {
   const [active, setActive] = useState<Category>("All");
@@ -134,10 +126,10 @@ export default function Projects() {
                       href={p.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 transition-colors"
-                      aria-label="GitHub"
+                      className="w-11 h-11 -m-3 inline-flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
+                      aria-label={`${p.title} on GitHub`}
                     >
-                      <GitHubIcon size={15} />
+                      <GitHubIcon size={20} />
                     </a>
                   )}
                   {p.link && !p.github && (
@@ -154,10 +146,10 @@ export default function Projects() {
                 </div>
               </div>
 
-              <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100 group-hover:text-slate-900 dark:group-hover:text-white transition-colors mb-2 leading-snug">
+              <h3 className="text-base font-semibold text-slate-800 dark:text-slate-100 group-hover:text-slate-900 dark:group-hover:text-white transition-colors mb-2 leading-snug">
                 {p.title}
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed flex-1">{p.description}</p>
+              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed flex-1">{p.description}</p>
 
               <div className="flex flex-wrap gap-1.5 mt-4">
                 {p.tags.map((t) => (

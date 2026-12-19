@@ -41,7 +41,7 @@ export default function Hero() {
             <p className="text-slate-500 dark:text-slate-300 text-lg leading-relaxed max-w-xl mb-7">
               Machine learning and signal processing for{" "}
               <span className="text-slate-800 dark:text-slate-100 font-medium">radar and camera perception</span>
-              {" "}— from raw radar signals to physics-grounded fusion with vision foundation models, at{" "}
+              {" "}— from raw radar signals to machine learning, at{" "}
               <a
                 href="https://l2s.centralesupelec.fr/en/"
                 target="_blank"
@@ -62,6 +62,11 @@ export default function Hero() {
               .
             </p>
 
+            <p className="inline-flex items-center gap-2 mb-7 px-3 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-700/50 text-sm font-medium text-emerald-800 dark:text-emerald-200">
+              <span aria-hidden="true" className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
+              Available for a permanent role in Paris from mid-2027
+            </p>
+
             <div className="flex flex-wrap gap-2 mb-8">
               {techTags.map((t) => (
                 <span
@@ -74,21 +79,21 @@ export default function Hero() {
             </div>
 
             <div className="flex flex-wrap items-center gap-3 mb-8">
-              <button
-                onClick={() => scrollTo("#research")}
-                className="px-5 py-2.5 bg-slate-900 dark:bg-white hover:bg-slate-800 dark:hover:bg-slate-100 text-white dark:text-slate-900 text-sm font-medium rounded-lg transition-colors"
-              >
-                Research
-              </button>
               <a
                 href="/cv.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-5 py-2.5 border border-slate-300 dark:border-slate-600 hover:border-slate-500 dark:hover:border-slate-400 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white text-sm font-medium rounded-lg transition-colors inline-flex items-center gap-2"
+                className="px-5 py-2.5 bg-slate-900 dark:bg-white hover:bg-slate-800 dark:hover:bg-slate-100 text-white dark:text-slate-900 text-sm font-medium rounded-lg transition-colors inline-flex items-center gap-2"
               >
                 <FileText size={14} />
                 Curriculum Vitae
               </a>
+              <button
+                onClick={() => scrollTo("#research")}
+                className="px-5 py-2.5 border border-slate-300 dark:border-slate-600 hover:border-slate-500 dark:hover:border-slate-400 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white text-sm font-medium rounded-lg transition-colors"
+              >
+                Research
+              </button>
               <button
                 onClick={() => scrollTo("#contact")}
                 className="px-5 py-2.5 border border-slate-300 dark:border-slate-600 hover:border-slate-500 dark:hover:border-slate-400 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white text-sm font-medium rounded-lg transition-colors"
@@ -97,21 +102,21 @@ export default function Hero() {
               </button>
             </div>
 
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-1 -ml-3">
               {[
                 {
                   href: "https://github.com/ilyes-jaouedi",
-                  icon: <GitHubIcon size={18} />,
+                  icon: <GitHubIcon size={22} />,
                   label: "GitHub",
                 },
                 {
                   href: "https://www.linkedin.com/in/ilyes-jaouedi",
-                  icon: <LinkedInIcon size={18} />,
+                  icon: <LinkedInIcon size={22} />,
                   label: "LinkedIn",
                 },
                 {
                   href: "mailto:ilyes.jaouedi@centralesupelec.fr",
-                  icon: <Mail size={18} />,
+                  icon: <Mail size={22} />,
                   label: "Email",
                 },
               ].map((s) => (
@@ -121,7 +126,7 @@ export default function Hero() {
                   target={s.href.startsWith("mailto") ? undefined : "_blank"}
                   rel="noopener noreferrer"
                   aria-label={s.label}
-                  className="text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 transition-colors"
+                  className="w-11 h-11 inline-flex items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
                 >
                   {s.icon}
                 </a>

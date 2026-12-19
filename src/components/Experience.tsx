@@ -9,7 +9,7 @@ const experiences = [
     period: "Oct 2024 – Present",
     location: "Gif-sur-Yvette, France",
     description:
-      "Camera–radar fusion for driver assistance, in an industrial chair with FORVIA. Built fast high-resolution 3D radar imaging from raw ADC data, validated on TI mmWave hardware in the FORVIA anechoic chamber and on the RADIal dataset; a camera model that predicts 77 GHz radar reflectivity with vision foundation models trained on physics-derived labels; and optimal-transport fusion with Cramér–Rao guarantees (IEEE ICASSP 2026). Two patent applications with FORVIA. Co-supervised two interns and taught wave-physics tutorials.",
+      "Camera–radar fusion for driver assistance, in an industrial chair with FORVIA. Developed fast 3D radar imaging from raw data, tested in FORVIA's anechoic chamber and on real driving data; camera-guided radar angle estimation; and a model that predicts radar reflectivity from a single image. Published at GRETSI 2025 and IEEE ICASSP 2026, with two patent applications filed with FORVIA. Co-supervised two interns and taught wave-physics tutorials.",
     tags: ["Radar Signal Processing", "Vision Foundation Models", "Optimal Transport", "PyTorch", "ADAS"],
     current: true,
   },

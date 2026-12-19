@@ -21,7 +21,8 @@ const typeColor: Record<Publication["type"], string> = {
 };
 
 const otherOutputs = [
-  "Two French patent applications with FORVIA and CentraleSupélec: fast 3D radar imaging, and camera–radar fusion (filing in progress).",
+  "Two French patent applications filed with FORVIA and CentraleSupélec (2026): fast 3D radar imaging, and camera–radar fusion.",
+  "Journal paper on sensor array and camera fusion, under review.",
   "Co-authored paper on sparse training of statistical models, under review at AISTATS 2027.",
 ];
 
@@ -67,9 +68,9 @@ function PublicationCard({ pub }: { pub: Publication }) {
         <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100 group-hover:text-slate-900 dark:group-hover:text-white leading-snug mb-1.5">
           {pub.title}
         </h3>
-        <p className="text-xs text-slate-500 dark:text-slate-400 mb-0.5">{pub.authors.join(", ")}</p>
+        <p className="text-sm text-slate-600 dark:text-slate-300 mb-0.5">{pub.authors.join(", ")}</p>
         {pub.venue && (
-          <p className="text-xs text-slate-400 dark:text-slate-500 italic">{pub.venue}</p>
+          <p className="text-sm text-slate-500 dark:text-slate-400 italic">{pub.venue}</p>
         )}
 
         {pub.url && (
@@ -77,7 +78,7 @@ function PublicationCard({ pub }: { pub: Publication }) {
             href={pub.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 mt-2 text-xs text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors font-medium"
+            className="inline-flex items-center gap-1 mt-1 py-1.5 text-sm text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors font-medium"
           >
             View on HAL <ExternalLink size={11} />
           </a>
