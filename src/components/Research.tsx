@@ -1,5 +1,6 @@
 import { ReactNode } from "react";
 import { GuidedDiagram, ImagingDiagram, ReflectivityDiagram } from "./ResearchDiagrams";
+import RadarLoop from "./RadarLoop";
 
 const radarWork: { title: string; text: string; tag?: string; diagram: ReactNode }[] = [
   {
@@ -42,6 +43,8 @@ export default function Research() {
             </article>
           ))}
         </div>
+
+        <RadarLoop />
 
         <dl className="grid sm:grid-cols-2 gap-x-14 gap-y-6 mt-12 lg:mt-16 pt-8 rule small">
           <div>
