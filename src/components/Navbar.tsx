@@ -1,115 +1,84 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useState } from "react";
 import { Menu, X, Sun, Moon } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
 
-const links = [
-  { label: "About",          href: "#about" },
-  { label: "Research",       href: "#research" },
-  { label: "Publications",   href: "#publications" },
-  { label: "Experience",     href: "#experience" },
-  { label: "Projects",       href: "#projects" },
-  { label: "Skills",         href: "#skills" },
-  { label: "Contact",        href: "#contact" },
-];
+const links = ["About", "Research", "Publications", "Experience", "Projects", "Skills", "Contact"].map((label) => ({
+  label,
+  id: label.toLowerCase(),
+}));
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [current, setCurrent] = useState("");
   const { theme, toggle } = useTheme();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+      const line = window.innerHeight * 0.35;
+      let id = "";
+      for (const l of links) {
+        const el = document.getElementById(l.id);
+        if (el && el.getBoundingClientRect().top <= line) id = l.id;
+      }
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) id = "contact";
+      setCurrent(id);
+    };
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const handleNav = (href: string) => {
-    setOpen(false);
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
-  };
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
-    <motion.header
-      initial={{ y: -80, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.5, ease: "easeOut" }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? "bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm" : "bg-white/70 dark:bg-slate-900/70 backdrop-blur"
-      }`}
-    >
-      <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-        <a
-          href="#hero"
-          onClick={(e) => { e.preventDefault(); handleNav("#hero"); }}
-          className="text-lg font-semibold tracking-tight text-slate-900 dark:text-white hover:text-blue-600 transition-colors"
-        >
-          IJ<span className="text-blue-600">.</span>
+    <header className="bar" data-solid={scrolled || open}>
+      <div className="wrap h-16 flex items-center justify-between">
+        <a href="#hero" aria-label="IJ. Back to top" className="text-xl font-extrabold py-2" onClick={() => setOpen(false)}>
+          IJ.
         </a>
 
-        <nav className="hidden md:flex items-center gap-1">
-          {links.map((l) => (
-            <button
-              key={l.href}
-              onClick={() => handleNav(l.href)}
-              className="px-3 py-1.5 text-sm text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-white transition-colors rounded-md hover:bg-slate-100 dark:hover:bg-slate-800"
-            >
-              {l.label}
-            </button>
-          ))}
-          <button
-            onClick={toggle}
-            aria-label="Toggle theme"
-            className="ml-2 p-2 rounded-md text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-          >
-            {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
-          </button>
-        </nav>
-
-        <div className="md:hidden flex items-center gap-2">
-          <button
-            onClick={toggle}
-            aria-label="Toggle theme"
-            className="p-1.5 text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-white transition-colors rounded-md hover:bg-slate-100 dark:hover:bg-slate-800"
-          >
-            {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+        <div className="flex items-center gap-1">
+          <nav aria-label="Main" className="hidden lg:flex items-center">
+            {links.map((l) => (
+              <a key={l.id} href={`#${l.id}`} aria-current={current === l.id ? "true" : undefined}>
+                {l.label}
+              </a>
+            ))}
+          </nav>
+          <button type="button" onClick={toggle} aria-label={theme === "dark" ? "Use light theme" : "Use dark theme"} className="icon-btn">
+            {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
           </button>
           <button
-            className="text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-white p-1"
+            type="button"
+            className="icon-btn lg:hidden -mr-2"
             onClick={() => setOpen(!open)}
-            aria-label="Toggle menu"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? "Close menu" : "Open menu"}
           >
-            {open ? <X size={22} /> : <Menu size={22} />}
+            {open ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
       </div>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.2 }}
-            className="md:hidden bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 overflow-hidden"
-          >
-            <nav className="flex flex-col px-6 py-4 gap-1">
-              {links.map((l) => (
-                <button
-                  key={l.href}
-                  onClick={() => handleNav(l.href)}
-                  className="text-left px-3 py-2.5 text-sm text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-white transition-colors rounded-md hover:bg-slate-100 dark:hover:bg-slate-800"
-                >
-                  {l.label}
-                </button>
-              ))}
-            </nav>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.header>
+      {open && (
+        <nav id="mobile-menu" aria-label="Main" className="lg:hidden wrap grid grid-cols-2 pb-5">
+          {links.map((l) => (
+            <a key={l.id} href={`#${l.id}`} onClick={() => setOpen(false)} className="!px-0 !text-lg">
+              {l.label}
+            </a>
+          ))}
+        </nav>
+      )}
+    </header>
   );
 }

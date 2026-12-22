@@ -1,18 +1,16 @@
-import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
+// Its capital I has serifs, so "Ilyes" cannot be misread as "llyes".
+const schibsted = Schibsted_Grotesk({
+  variable: "--font-schibsted",
+  subsets: ["latin", "latin-ext"],
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-});
+// Runs before first paint so a saved dark theme never flashes white.
+const themeScript = `try{if(localStorage.getItem("theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}`;
 
 const SITE_URL = "https://ilyes-jaouedi.github.io";
 
@@ -41,9 +39,14 @@ export const metadata: Metadata = {
       "PhD candidate at L2S, CentraleSupélec, with FORVIA: machine learning and signal processing for radar and camera perception.",
     url: SITE_URL,
     siteName: "Ilyes Jaouedi",
-    images: ["/photo.png"],
+    images: [{ url: "/og.jpg", width: 1200, height: 630 }],
     type: "profile",
   },
+  twitter: { card: "summary_large_image" },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({
@@ -54,10 +57,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={schibsted.variable}
       suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col bg-[#f8f9fb] dark:bg-slate-900 text-slate-700 dark:text-slate-200">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body>
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

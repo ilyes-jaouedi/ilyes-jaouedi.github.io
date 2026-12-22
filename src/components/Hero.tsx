@@ -1,156 +1,103 @@
-"use client";
+import { FileText, Mail } from "lucide-react";
+import { GitHubIcon, LinkedInIcon, ScholarIcon } from "./Icons";
 
-import { motion } from "framer-motion";
-import { Mail, FileText } from "lucide-react";
-import { GitHubIcon, LinkedInIcon } from "./Icons";
-import Image from "next/image";
-
-const techTags = [
-  "Radar Signal Processing",
-  "Camera-Radar Fusion",
-  "Vision Foundation Models",
-  "Optimal Transport",
-  "PyTorch",
-  "ADAS",
+const social = [
+  { href: "https://github.com/ilyes-jaouedi", icon: <GitHubIcon size={24} />, label: "GitHub" },
+  { href: "https://www.linkedin.com/in/ilyes-jaouedi", icon: <LinkedInIcon size={24} />, label: "LinkedIn" },
+  { href: "https://scholar.google.com/citations?user=L4gBoSkAAAAJ", icon: <ScholarIcon size={24} />, label: "Google Scholar" },
+  { href: "mailto:ilyes.jaouedi@centralesupelec.fr", icon: <Mail size={24} />, label: "Email" },
 ];
 
+/* Positions on the scene: 80 m wide, from 1 m to 72 m ahead of the radar. */
+const at = (ahead: number, left: number) => ({ top: `${((72 - ahead) / 71) * 100}%`, left: `${((40 - left) / 80) * 100}%` });
+
 export default function Hero() {
-  const scrollTo = (href: string) => {
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
-  };
-
   return (
-    <section
-      id="hero"
-      className="md:min-h-screen flex items-center px-6 bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800"
-    >
-      <div className="max-w-5xl mx-auto w-full pt-24 pb-12 md:py-32">
-        <div className="grid md:grid-cols-[1fr_200px] gap-8 md:gap-16 items-start">
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <p className="text-xs font-mono text-blue-600 dark:text-blue-400 tracking-widest uppercase mb-5">
-              PhD Researcher · L2S CentraleSupélec / CNRS / Université Paris-Saclay
-            </p>
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-slate-900 dark:text-white tracking-tight leading-[1.05] mb-5">
-              Ilyes<br />Jaouedi
-            </h1>
-            <p className="text-slate-500 dark:text-slate-300 text-lg leading-relaxed max-w-xl mb-7">
-              Machine learning and signal processing for{" "}
-              <span className="text-slate-800 dark:text-slate-100 font-medium">radar and camera perception</span>
-              {" "}— from raw radar signals to machine learning, at{" "}
+    <section id="hero" className="hero">
+      <div className="wrap relative pt-24 lg:pt-28">
+        <div className="lg:max-w-[33rem]">
+          <h1>
+            Ilyes
+            <br />
+            Jaouedi
+          </h1>
+          <p className="note mt-5 max-w-[30rem] text-pretty">PhD Researcher · L2S CentraleSupélec / CNRS / Université Paris&#8209;Saclay</p>
+          <p className="muted text-lg sm:text-xl leading-normal mt-5 max-w-[32rem] text-pretty">
+            Machine learning and signal processing for{" "}
+            <strong className="text-[var(--ink)] font-bold">radar and camera perception</strong> at{" "}
+            <a href="https://l2s.centralesupelec.fr/en/" target="_blank" rel="noopener noreferrer" className="link">
+              L2S
+            </a>
+            , in collaboration with{" "}
+            <a href="https://www.forvia.com" target="_blank" rel="noopener noreferrer" className="link">
+              FORVIA
+            </a>
+            .
+          </p>
+
+          <div className="flex items-center gap-4 mt-7">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/photo.webp" alt="Ilyes Jaouedi" width={96} height={96} className="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover shrink-0" />
+            <p className="font-bold leading-snug max-w-[16rem]">Available for a permanent role in Paris from mid-2027</p>
+          </div>
+
+          <div className="flex flex-wrap gap-2.5 mt-7">
+            <a href="/cv.pdf" target="_blank" rel="noopener noreferrer" className="btn btn-main max-sm:w-full">
+              <FileText size={18} aria-hidden="true" />
+              Curriculum Vitae
+            </a>
+            <a href="#research" className="btn max-sm:flex-1">
+              Research
+            </a>
+            <a href="#contact" className="btn max-sm:flex-1">
+              Contact
+            </a>
+          </div>
+
+          <div className="flex gap-1 mt-4 -ml-2.5">
+            {social.map((s) => (
               <a
-                href="https://l2s.centralesupelec.fr/en/"
-                target="_blank"
+                key={s.label}
+                href={s.href}
+                target={s.href.startsWith("mailto") ? undefined : "_blank"}
                 rel="noopener noreferrer"
-                className="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors"
+                aria-label={s.label}
+                className="icon-btn muted"
               >
-                L2S
+                {s.icon}
               </a>
-              {" "}in collaboration with{" "}
-              <a
-                href="https://www.forvia.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-              >
-                FORVIA
-              </a>
-              .
-            </p>
-
-            <p className="inline-flex items-center gap-2 mb-7 px-3 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-700/50 text-sm font-medium text-emerald-800 dark:text-emerald-200">
-              <span aria-hidden="true" className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
-              Available for a permanent role in Paris from mid-2027
-            </p>
-
-            <div className="flex flex-wrap gap-2 mb-8">
-              {techTags.map((t) => (
-                <span
-                  key={t}
-                  className="text-xs px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-mono"
-                >
-                  {t}
-                </span>
-              ))}
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3 mb-8">
-              <a
-                href="/cv.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-5 py-2.5 bg-slate-900 dark:bg-white hover:bg-slate-800 dark:hover:bg-slate-100 text-white dark:text-slate-900 text-sm font-medium rounded-lg transition-colors inline-flex items-center gap-2"
-              >
-                <FileText size={14} />
-                Curriculum Vitae
-              </a>
-              <button
-                onClick={() => scrollTo("#research")}
-                className="px-5 py-2.5 border border-slate-300 dark:border-slate-600 hover:border-slate-500 dark:hover:border-slate-400 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white text-sm font-medium rounded-lg transition-colors"
-              >
-                Research
-              </button>
-              <button
-                onClick={() => scrollTo("#contact")}
-                className="px-5 py-2.5 border border-slate-300 dark:border-slate-600 hover:border-slate-500 dark:hover:border-slate-400 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white text-sm font-medium rounded-lg transition-colors"
-              >
-                Contact
-              </button>
-            </div>
-
-            <div className="flex items-center gap-1 -ml-3">
-              {[
-                {
-                  href: "https://github.com/ilyes-jaouedi",
-                  icon: <GitHubIcon size={22} />,
-                  label: "GitHub",
-                },
-                {
-                  href: "https://www.linkedin.com/in/ilyes-jaouedi",
-                  icon: <LinkedInIcon size={22} />,
-                  label: "LinkedIn",
-                },
-                {
-                  href: "mailto:ilyes.jaouedi@centralesupelec.fr",
-                  icon: <Mail size={22} />,
-                  label: "Email",
-                },
-              ].map((s) => (
-                <a
-                  key={s.label}
-                  href={s.href}
-                  target={s.href.startsWith("mailto") ? undefined : "_blank"}
-                  rel="noopener noreferrer"
-                  aria-label={s.label}
-                  className="w-11 h-11 inline-flex items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-                >
-                  {s.icon}
-                </a>
-              ))}
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.15 }}
-            className="order-first md:order-none flex flex-col items-start md:items-center gap-3 md:pt-10"
-          >
-            <div className="w-28 h-28 md:w-44 md:h-44 relative rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 shadow-sm">
-              <Image
-                src="/photo.png"
-                alt="Ilyes Jaouedi"
-                fill
-                className="object-cover"
-              />
-            </div>
-            <p className="hidden md:block text-xs text-slate-500 dark:text-slate-400 font-medium text-center">Paris, France</p>
-          </motion.div>
+            ))}
+          </div>
         </div>
+      </div>
+
+      <div
+        className="radar"
+        role="img"
+        aria-label="Radar image of a road seen from above: a car 34 metres ahead, a concrete barrier on the left and a guardrail on the right"
+      >
+        <div className="radar-img" />
+        {[20, 40, 60].map((m) => (
+          <span key={m} className="range" style={{ top: at(m, 0).top }}>
+            {m} m
+          </span>
+        ))}
+        <span className="tagged tagged-up" style={at(34, 2)}>
+          car
+        </span>
+        <span className="tagged" style={at(15, -6)}>
+          guardrail
+        </span>
+        <span className="tagged tagged-left" style={at(15, 6.4)}>
+          concrete barrier
+        </span>
+      </div>
+
+      <div className="wrap credit-box">
+        <p className="credit">
+            What a car radar sees, from above: raw data from the public RADIal dataset (Rebut et al., CVPR 2022), processed with
+            conventional beamforming. The power is normalised at each range.
+          </p>
       </div>
     </section>
   );

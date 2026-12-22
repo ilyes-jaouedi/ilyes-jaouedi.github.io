@@ -1,13 +1,9 @@
 export default function Footer() {
   return (
-    <footer className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-8 px-6">
-      <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
-        <p className="text-sm text-slate-400 dark:text-slate-500">
-          &copy; {new Date().getFullYear()} Ilyes Jaouedi
-        </p>
-        <p className="text-xs text-slate-400 dark:text-slate-500">
-          PhD Candidate · L2S, CentraleSupélec / CNRS / Université Paris-Saclay
-        </p>
+    <footer className="close pb-8 small">
+      <div className="wrap muted flex flex-col sm:flex-row justify-between gap-2 pt-6 border-t border-[#2a3f70]">
+        <p>&copy; {new Date().getFullYear()} Ilyes Jaouedi</p>
+        <p>PhD Candidate · L2S, CentraleSupélec / CNRS / Université Paris-Saclay</p>
       </div>
     </footer>
   );

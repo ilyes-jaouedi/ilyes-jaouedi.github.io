@@ -1,9 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ExternalLink, Loader2 } from "lucide-react";
-import SectionWrapper from "./SectionWrapper";
-import SectionTitle from "./SectionTitle";
+import { ArrowUpRight } from "lucide-react";
 
 interface Publication {
   title: string;
@@ -14,17 +12,12 @@ interface Publication {
   type: "conference" | "journal" | "preprint";
 }
 
-const typeColor: Record<Publication["type"], string> = {
-  conference: "bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-700/50",
-  journal:    "bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-700/50",
-  preprint:   "bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-700/50",
-};
+const patents = ["Fast 3D radar imaging", "Camera–radar fusion"];
 
-const otherOutputs = [
-  "Two French patent applications filed with FORVIA and CentraleSupélec (2026): fast 3D radar imaging, and camera–radar fusion.",
-  "Journal paper on sensor array and camera fusion, under review.",
-  "Co-authored paper on sparse training of statistical models, under review at AISTATS 2027.",
-];
+/* Public code, keyed by HAL id. */
+const code: Record<string, string> = {
+  "hal-05572212": "https://github.com/ilyes-jaouedi/cmf-uot-fusion",
+};
 
 function docTypeToKind(s: string): Publication["type"] {
   if (s === "ART")  return "journal";
@@ -37,60 +30,75 @@ function extractHalId(url: string): string | null {
   return match ? match[0] : null;
 }
 
-function PublicationCard({ pub }: { pub: Publication }) {
-  const [imgFailed, setImgFailed] = useState(false);
+const HAL_LIST = "https://hal.science/search/index/?q=jaouedi&rows=30";
 
+/* Shown at once, then replaced by the live HAL list when it arrives. */
+const known: Publication[] = [
+  {
+    title: "Sensor Array and Camera Fusion Via Unbalanced Optimal Transport for 3D Source Localization",
+    authors: ["Ilyes Jaouedi", "Gilles Chardon", "José Picheral"],
+    venue: "IEEE International Conference on Acoustics, Speech, and Signal Processing",
+    year: "2026",
+    url: "https://hal.science/hal-05572212v1",
+    type: "conference",
+  },
+  {
+    title: "Fusion Acoustique-Visuelle par Transport Optimal pour la Localisation de Sources",
+    authors: ["Ilyes Jaouedi", "Gilles Chardon", "José Picheral"],
+    venue: "XXXe Colloque Francophone de Traitement du Signal et des Images (GRETSI 2025)",
+    year: "2025",
+    url: "https://hal.science/hal-05273990v1",
+    type: "conference",
+  },
+];
+
+function PublicationRow({ pub }: { pub: Publication }) {
+  const [imgFailed, setImgFailed] = useState(false);
   const halId = pub.url ? extractHalId(pub.url) : null;
-  const imgSrc = halId ? `/papers/${halId}.png` : null;
-  const showImage = imgSrc && !imgFailed;
 
   return (
-    <div className="flex gap-5 p-5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 hover:shadow-sm transition-all duration-200 group">
-      {showImage && (
-        <div className="shrink-0 w-36 rounded-lg overflow-hidden border border-slate-100 dark:border-slate-700 bg-slate-50 dark:bg-slate-700 self-start">
+    <li className="row row-pub">
+      <div className="max-md:hidden">
+        {halId && !imgFailed && (
+          /* eslint-disable-next-line @next/next/no-img-element */
           <img
-            src={imgSrc}
-            alt={pub.title}
+            src={`/papers/${halId}.webp`}
+            alt=""
+            width={960}
+            height={600}
+            loading="lazy"
             onError={() => setImgFailed(true)}
-            className="w-full h-full object-contain"
+            className="w-full max-w-[26rem] h-auto rounded-md border border-[var(--line)] bg-white mb-3 md:mb-0"
           />
-        </div>
-      )}
-
-      <div className="flex-1 min-w-0">
-        <div className="flex items-center gap-2 flex-wrap mb-2">
-          <span className={`text-xs px-2 py-0.5 rounded border capitalize ${typeColor[pub.type]}`}>
-            {pub.type}
-          </span>
-          {pub.year && <span className="text-xs text-slate-400 dark:text-slate-500">{pub.year}</span>}
-        </div>
-
-        <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100 group-hover:text-slate-900 dark:group-hover:text-white leading-snug mb-1.5">
-          {pub.title}
-        </h3>
-        <p className="text-sm text-slate-600 dark:text-slate-300 mb-0.5">{pub.authors.join(", ")}</p>
-        {pub.venue && (
-          <p className="text-sm text-slate-500 dark:text-slate-400 italic">{pub.venue}</p>
-        )}
-
-        {pub.url && (
-          <a
-            href={pub.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 mt-1 py-1.5 text-sm text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors font-medium"
-          >
-            View on HAL <ExternalLink size={11} />
-          </a>
         )}
       </div>
-    </div>
+      <div className="max-w-[44rem]">
+        <p className="note">
+          <span className="capitalize">{pub.type}</span>
+          {pub.year && ` · ${pub.year}`}
+        </p>
+        <h3 className="mt-1.5">{pub.title}</h3>
+        <p className="mt-2">{pub.authors.join(", ")}</p>
+        {pub.venue && <p className="muted">{pub.venue}</p>}
+        <div className="flex flex-wrap gap-x-6 mt-2">
+          {pub.url && (
+            <a href={pub.url} target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-1 py-1.5">
+              View on HAL <ArrowUpRight size={17} aria-hidden="true" />
+            </a>
+          )}
+          {halId && code[halId] && (
+            <a href={code[halId]} target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-1 py-1.5">
+              Code and data <ArrowUpRight size={17} aria-hidden="true" />
+            </a>
+          )}
+        </div>
+      </div>
+    </li>
   );
 }
 
 export default function Publications() {
-  const [pubs, setPubs] = useState<Publication[]>([]);
-  const [status, setStatus] = useState<"loading" | "done" | "error">("loading");
+  const [pubs, setPubs] = useState<Publication[]>(known);
 
   useEffect(() => {
     fetch(
@@ -102,6 +110,7 @@ export default function Publications() {
       .then((data) => {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const docs: any[] = data?.response?.docs ?? [];
+        if (docs.length === 0) return;
         setPubs(
           docs.map((d) => ({
             title:   Array.isArray(d.title_s) ? d.title_s[0] : (d.title_s ?? "Untitled"),
@@ -112,89 +121,33 @@ export default function Publications() {
             type:    docTypeToKind(d.docType_s ?? ""),
           }))
         );
-        setStatus("done");
       })
-      .catch(() => setStatus("error"));
+      .catch(() => {}); // HAL unreachable: the known list stays
   }, []);
 
   return (
-    <SectionWrapper id="publications" className="bg-slate-50 dark:bg-slate-900" compact>
-      <SectionTitle label="Academic Output" title="Publications" />
-
-      {status === "loading" && (
-        <div className="flex items-center justify-center py-16 text-slate-400 dark:text-slate-500 gap-2">
-          <Loader2 size={18} className="animate-spin" />
-          <span className="text-sm">Fetching from HAL…</span>
-        </div>
-      )}
-
-      {status === "error" && (
-        <div className="p-6 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center">
-          <p className="text-slate-500 dark:text-slate-400 text-sm">
-            Could not reach HAL. View publications directly at{" "}
-            <a
-              href="https://hal.science/search/index/?q=jaouedi&rows=30"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-blue-600 dark:text-blue-400 hover:underline"
-            >
-              hal.science
-            </a>
-            .
-          </p>
-        </div>
-      )}
-
-      {status === "done" && pubs.length === 0 && (
-        <div className="p-8 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center shadow-sm">
-          <p className="text-slate-500 dark:text-slate-400 text-sm">
-            Publications will appear here automatically once indexed on{" "}
-            <a
-              href="https://hal.science/search/index/?q=jaouedi&rows=30"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-blue-600 dark:text-blue-400 hover:underline"
-            >
-              HAL
-            </a>
-            .
-          </p>
-          <p className="text-slate-400 dark:text-slate-500 text-xs mt-2">PhD research in progress — papers in preparation.</p>
-        </div>
-      )}
-
-      {status === "done" && pubs.length > 0 && (
-        <div className="space-y-4">
-          {pubs.map((p, i) => (
-            <PublicationCard key={i} pub={p} />
+    <section id="publications" className="sec rule">
+      <div className="wrap">
+        <h2>Publications & Patents</h2>
+        <ul>
+          {pubs.map((p) => (
+            <PublicationRow key={p.url ?? p.title} pub={p} />
           ))}
-        </div>
-      )}
+        </ul>
+        <a href={HAL_LIST} target="_blank" rel="noopener noreferrer" className="btn mt-4">
+          View full list on HAL <ArrowUpRight size={18} aria-hidden="true" />
+        </a>
 
-      <div className="mt-6 p-5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm">
-        <p className="text-xs font-mono text-blue-600 dark:text-blue-400 uppercase tracking-wider mb-3">
-          Patents &amp; work under review
-        </p>
-        <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-300">
-          {otherOutputs.map((o) => (
-            <li key={o} className="flex gap-2">
-              <span className="text-slate-300 dark:text-slate-600">•</span>
-              <span>{o}</span>
+        <h3 className="sub mt-14 lg:mt-20">Patents</h3>
+        <ul className="grid md:grid-cols-2 gap-4 lg:gap-6 mt-6">
+          {patents.map((t) => (
+            <li key={t} className="patent">
+              <p className="patent-title">{t}</p>
+              <p className="muted mt-3">French patent application, filed in 2026 with FORVIA and CentraleSupélec</p>
             </li>
           ))}
         </ul>
       </div>
-
-      <div className="mt-6 text-center">
-        <a
-          href="https://hal.science/search/index/?q=jaouedi&rows=30"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white transition-colors"
-        >
-          View full list on HAL <ExternalLink size={13} />
-        </a>
-      </div>
-    </SectionWrapper>
+    </section>
   );
 }

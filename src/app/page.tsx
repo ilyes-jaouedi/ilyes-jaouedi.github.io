@@ -1,6 +1,5 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import HighlightStrip from "@/components/HighlightStrip";
 import About from "@/components/About";
 import Research from "@/components/Research";
 import Publications from "@/components/Publications";
@@ -33,6 +32,7 @@ const personJsonLd = {
   sameAs: [
     "https://www.linkedin.com/in/ilyes-jaouedi",
     "https://github.com/ilyes-jaouedi",
+    "https://scholar.google.com/citations?user=L4gBoSkAAAAJ",
     "https://hal.science/search/index/?q=jaouedi",
   ],
 };
@@ -44,10 +44,12 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
       />
+      <a href="#main" className="skip btn btn-main">
+        Skip to content
+      </a>
       <Navbar />
-      <main>
+      <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
-        <HighlightStrip />
         <About />
         <Research />
         <Publications />
